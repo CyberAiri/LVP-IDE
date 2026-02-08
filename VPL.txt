@@ -1,0 +1,1119 @@
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                            VPL IDE 2026 - INTERFACE                          │
+├────────────────┬─────────────────────────────────────────────────────────────┤
+│                │                                                             │
+│  NODE PALETTE  │                    MAIN GRAPH EDITOR                       │
+│  ────────────  │               (Drag & Drop Visual Coding)                  │
+│  [Variables]   │                                                             │
+│    • int       │      ┌──────────┐      ┌──────────────┐      ┌──────────┐  │
+│    • float     │      │  INPUT   │─────▶│  PROCESSING  │─────▶│  OUTPUT  │  │
+│    • char*     │      │   Node   │      │    Node      │      │   Node   │  │
+│  [Memory]      │      └──────────┘      └──────────────┘      └──────────┘  │
+│    • malloc()  │            │                      │                        │
+│    • free()    │            ▼                      ▼                        │
+│  [Pointers]    │      ┌──────────┐      ┌──────────────┐                   │
+│    • &         │      │  STACK   │      │    HEAP      │                   │
+│    • *         │      │  Frame   │      │  Allocator   │                   │
+│  [Control]     │      └──────────┘      └──────────────┘                   │
+│    • if/else   │                                                           │
+│    • for/while │                    DATA FLOW VISUALIZATION                │
+│    • switch    │                    ──────────────────────                  │
+│                │                    ████████░░░░░░░░░░░░ 75% executing      │
+├────────────────┼─────────────────────────────────────────────────────────────┤
+│                │                                                             │
+│  PROPERTIES    │                    3D MEMORY VISUALIZATION                 │
+│  PANEL         │                    ──────────────────────                  │
+│  ────────────  │                    STACK (BLUE CUBES):                     │
+│  Node: malloc  │                    [x][y][z][ptr]                          │
+│  Size: 16 bytes│                     │    │    ▲                            │
+│  Type: int*    │                     ▼    ▼    │                            │
+│  Addr: 0x2000  │                    HEAP (GREEN CUBES):                     │
+│  Value: null   │                    [42][??][??][??]                        │
+│                │                     ▲                                      │
+│  Connection:   │                     └───────────────────┐                  │
+│  → var "ptr"   │                                         │                  │
+│                │                                         ▼                  │
+│  Status: Ready │                    POINTER ARROW:  ptr → 0x2000            │
+└────────────────┴─────────────────────────────────────────────────────────────┘                  ┌─────────────────────────────────┐
+                  │       VPL IDE 2026 SYSTEM       │
+                  └─────────────────┬───────────────┘
+                                    │
+       ┌────────────────────────────┼────────────────────────────┐
+       │                            │                            │
+┌──────▼──────┐             ┌──────▼──────┐             ┌──────▼──────┐
+│   FRONTEND  │             │    CORE     │             │   BACKEND   │
+│  Layer      │             │  Engine     │             │  Services   │
+├─────────────┤             ├─────────────┤             ├─────────────┤
+│• Node Editor│◄───────────►│• Compiler   │◄───────────►│• LLVM/Clang │
+│• 3D Visual  │    JSON     │• Debugger   │    IPC      │• GDB/LLDB   │
+│• UI/UX      │             │• Executor   │             │• Memory Tracer│
+│• Properties │             │• Scheduler  │             │• Sandbox     │
+└──────┬──────┘             └──────┬──────┘             └──────┬──────┘
+       │                           │                           │
+┌──────▼──────┐             ┌──────▼──────┐             ┌──────▼──────┐
+│  Renderer   │             │  Analyzer   │             │  Runtime    │
+│• OpenGL/WebGL│            │• AST Parser │            │• JIT Engine │
+│• Shaders    │            │• Type Check │            │• GC/Allocator│
+│• Animations │            │• Flow Graph │            │• Profiler   │
+└─────────────┘            └─────────────┘            └─────────────┘┌─────────────────────────────────────────────────────────────────────┐
+│                          DATA FLOW PIPELINE                         │
+└───────────────────────┬─────────────────────────────────────────────┘
+                        │
+         ┌──────────────▼──────────────┐
+         │    USER CREATES NODE GRAPH  │
+         │    • Drag & drop nodes      │
+         │    • Connect with wires     │
+         │    • Set properties         │
+         └──────────────┬──────────────┘
+                        │ (Node JSON)
+         ┌──────────────▼──────────────┐
+         │   GRAPH → C++ COMPILATION   │
+         │   1. Validate connections   │
+         │   2. Type inference         │
+         │   3. Generate AST           │
+         │   4. Optimize flow          │
+         └──────────────┬──────────────┘
+                        │ (Abstract Syntax Tree)
+         ┌──────────────▼──────────────┐
+         │     JIT EXECUTION ENGINE    │
+         │    • Compile to bytecode    │
+         │    • Allocate memory        │
+         │    • Execute step-by-step   │
+         │    • Capture memory state   │
+         └──────────────┬──────────────┘
+                        │ (Memory Snapshots)
+         ┌──────────────▼──────────────┐
+         │   3D VISUALIZATION RENDER   │
+         │    • Stack frames (blue)    │
+         │    • Heap blocks (green)    │
+         │    • Pointer arrows (orange)│
+         │    • Data flow (purple)     │
+         └──────────────┬──────────────┘
+                        │
+         ┌──────────────▼──────────────┐
+         │      REAL-TIME FEEDBACK     │
+         │    • Highlight active node  │
+         │    • Show variable values   │
+         │    • Debug console output   │
+         │    • Performance metrics    │
+         └─────────────────────────────┘              TOP VIEW (Stack vs Heap)
+┌─────────────────────────────────────────────────────┐
+│                                                     │
+│          STACK (Call Frames)                        │
+│        ┌─────────────────────┐                     │
+│        │  Frame 1: main()    │                     │
+│        │  ├─ var x: 0x1000   │────┐                │
+│        │  ├─ var y: 42       │    │                │
+│        │  └─ return: 0x3000  │    │                │
+│        │                     │    │                │
+│        │  Frame 2: func()    │    │                │
+│        │  ├─ param a: 10     │    │                │
+│        │  └─ local b: 20     │    │                │
+│        └─────────────────────┘    │                │
+│                                   │                │
+│          HEAP (Dynamic Memory)    │                │
+│        ┌─────────────────────┐    │                │
+│        │  Block A: 0x2000    │◄───┘                │
+│        │  [42][??][??][??]   │                     │
+│        │  Size: 16 bytes     │                     │
+│        │  Type: int[4]       │                     │
+│        │                     │                     │
+│        │  Block B: 0x2100    │                     │
+│        │  ['H']['e']['l']['l']['o']               │
+│        │  Size: 5 bytes      │                     │
+│        │  Type: char*        │                     │
+│        └─────────────────────┘                     │
+│                                                     │
+│                POINTER CONNECTIONS                  │
+│                 x@0x1000 ───────┐                  │
+│                                  ▼                  │
+│                 Block A@0x2000 ──▶[42][??][??][??]  │
+│                                                     │
+└─────────────────────────────────────────────────────┘
+
+             SIDE VIEW (Memory Layers)
+┌─────────────────────────────────────────────────────┐
+│                                                     │
+│  HIGH MEMORY                                        │
+│  ┌─────────────────────────────────────────────┐   │
+│  │              KERNEL SPACE                   │   │
+│  └─────────────────────────────────────────────┘   │
+│                                                    │
+│  ┌─────────────────────────────────────────────┐   │
+│  │               HEAP (GROWS UP)               │   │
+│  │  ████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  │   │
+│  │  Allocated      Free Space                  │   │
+│  └─────────────────────────────────────────────┘   │
+│                                                    │
+│  ┌─────────────────────────────────────────────┐   │
+│  │               STACK (GROWS DOWN)            │   │
+│  │  ░░░░░░░░░░░░░░░░░░░░░░░░░█████████████████ │   │
+│  │  Free Space      Used Frames                │   │
+│  └─────────────────────────────────────────────┘   │
+│                                                    │
+│  LOW MEMORY                                         │
+└─────────────────────────────────────────────────────┘USER INTERACTION FLOW
+┌─────────────────────────────────────────────────────┐
+│                                                     │
+│  1. DRAG NODE FROM PALETTE                         │
+│     ┌──────────┐                                   │
+│     │ malloc() │───────┐                           │
+│     └──────────┘       │                           │
+│                        ▼                           │
+│  2. DROP ON CANVAS    ┌──────────────────┐        │
+│                        │   malloc() Node  │        │
+│                        │  ┌────────────┐ │        │
+│                        │  │ Size: 4    │ │        │
+│                        │  │ Type: int* │ │        │
+│                        │  └────────────┘ │        │
+│                        │     │            │        │
+│                        │     ▼            │        │
+│                        │  OUTPUT PORT     │        │
+│                        │  ┌────────────┐ │        │
+│                        │  │ void* ptr  │ │        │
+│                        │  └────────────┘ │        │
+│                        └──────────────────┘        │
+│                                │                   │
+│  3. CONNECT TO VARIABLE        ▼                   │
+│     ┌──────────────────┐   ┌──────────────────┐   │
+│     │   int* x Node    │◄──┤  CONNECTION WIRE  │   │
+│     │  ┌────────────┐  │   │  (Drag & Drop)    │   │
+│     │  │ INPUT PORT │  │   └──────────────────┘   │
+│     │  │ int**      │  │                          │
+│     │  └────────────┘  │                          │
+│     └──────────────────┘                          │
+│                                │                   │
+│  4. SET PROPERTIES             ▼                   │
+│     ┌─────────────────────────────────────┐       │
+│     │        PROPERTIES PANEL             │       │
+│     │  ┌─────────────────────────────┐    │       │
+│     │  │ Node: malloc               │    │       │
+│     │  │ Size: 4 bytes              │    │       │
+│     │  │ Variable: x                │    │       │
+│     │  │ Address: 0x2000            │    │       │
+│     │  │ Status: Connected          │    │       │
+│     │  └─────────────────────────────┘    │       │
+│     └─────────────────────────────────────┘       │
+│                                │                   │
+│  5. EXECUTE & VISUALIZE        ▼                   │
+│     ┌─────────────────────────────────────┐       │
+│     │     3D MEMORY VIEW                  │       │
+│     │  ┌──────────┐ ┌──────────┐         │       │
+│     │  │  STACK   │ │   HEAP   │         │       │
+│     │  │ [0x1000] │ │ [0x2000] │         │       │
+│     │  │   x:     │ │   [42]   │         │       │
+│     │  │ 0x2000 ──┼─▶          │         │       │
+│     │  └──────────┘ └──────────┘         │       │
+│     │        ▲               ▲           │       │
+│     │        │               │           │       │
+│     │  HIGHLIGHTED       PULSATING       │       │
+│     │  ACTIVE NODE       MEMORY CELL     │       │
+│     └─────────────────────────────────────┘       │
+│                                                     │
+└─────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────┐
+│                    NODE GRAPH SYSTEM                    │
+└─────────────┬───────────────────────────┬───────────────┘
+              │                           │
+   ┌──────────▼──────────┐     ┌──────────▼──────────┐
+   │   VISUAL EDITOR     │     │   EXECUTION ENGINE  │
+   │                     │     │                     │
+   │  • Canvas Rendering │     │  • Code Generation  │
+   │  • Node Management  │◄────►│  • Memory Tracking  │
+   │  • Connection Logic │     │  • Step Execution   │
+   │  • UI Events        │     │  • Breakpoints      │
+   └──────────┬──────────┘     └──────────┬──────────┘
+              │                           │
+   ┌──────────▼──────────┐     ┌──────────▼──────────┐
+   │   PROPERTY EDITOR   │     │   DEBUG INTERFACE   │
+   │                     │     │                     │
+   │  • Type Editors     │     │  • Variable Watch   │
+   │  • Value Bindings   │     │  • Call Stack       │
+   │  • Validation       │     │  • Memory Dump      │
+   │  • Serialization    │     │  • Console Output   │
+   └─────────────────────┘     └─────────────────────┘
+              │                           │
+   ┌──────────▼───────────────────────────▼──────────┐
+   │            3D VISUALIZATION ENGINE              │
+   │                                                │
+   │  • Stack Frame Visualization                   │
+   │  • Heap Allocation Mapping                     │
+   │  • Pointer Arrow Rendering                     │
+   │  • Animation System                            │
+   │  • Camera Controls                             │
+   └────────────────────────────────────────────────┘┌───────────────────────────────────────────────────────────────┐
+│                       VPL IDE 2026 - 3D VIEW                  │
+├───────────────┬───────────────────────────────────────────────┤
+│ NODE PALETTE  │                MAIN GRAPH EDITOR              │
+│               │     (Drag & Drop Visual Coding)               │
+│ [Variables]   │                                               │
+│   • int       │      ┌──────────┐      ┌──────────────┐       │
+│   • float     │      │  INPUT   │─────▶│  PROCESSING  │─────▶ │
+│   • char*     │      │   Node   │      │    Node      │       │
+│ [Memory]      │      └──────────┘      └──────────────┘       │
+│   • malloc()  │            │                      │           │
+│   • free()    │            ▼                      ▼           │
+│ [Pointers]    │      ┌──────────┐      ┌──────────────┐       │
+│   • &         │      │  STACK   │      │    HEAP      │       │
+│   • *         │      │  Frame   │      │  Allocator   │       │
+│ [Control]     │      └──────────┘      └──────────────┘       │
+│   • if/else   │                                               │
+│   • for/while │       DATA FLOW:  ████▓░░  60% executing      │
+├───────────────┼───────────────────────────────────────────────┤
+│ PROPERTIES    │             3D MEMORY VISUALIZATION           │
+│ PANEL         │             ──────────────────────────        │
+│ ────────────  │  STACK (BLUE BLOCKS, top→bottom)            │
+│ Node: malloc  │   ┌───────────┐                                │
+│ Size: 16 b    │   │  x:0x1000 │                                │
+│ Type: int*    │   │  ptr      │                                │
+│ Addr: 0x2000  │   │  value=?? │                                │
+│ Status: Ready │   └─────┬─────┘                                │
+│ Connection: → │         │                                     │
+│ var "ptr"     │         ▼                                     │
+│               │  HEAP (GREEN BLOCKS, left→right)             │
+│               │   ┌───────────┐ ┌────────────┐               │
+│               │   │ Block A   │ │ Block B    │               │
+│               │   │ 0x2000    │ │ 0x2100     │               │
+│               │   │ [42][??]  │ │ ['H','e']  │               │
+│               │   │ size=16b  │ │ size=5b    │               │
+│               │   └─────┬─────┘ └─────┬─────┘               │
+│               │         │           ▲                         │
+│               │         │           │                         │
+│               │      ptr ───────────┘                         │
+│               │  ACTIVE NODE → malloc highlighted █          │
+│               │  POINTER ARROWS → ptr→Block A               │
+└───────────────┴───────────────────────────────────────────────┘
+
+                     PERSPECTIVE VIEW (STACK ↔ HEAP)
+┌───────────────────────────────┐
+│ HIGH MEMORY                   │
+│ ┌───────────────────────────┐ │
+│ │       KERNEL SPACE        │ │
+│ └───────────────────────────┘ │
+│ ┌───────────────────────────┐ │
+│ │        HEAP (GROWS UP)    │ │
+│ │  █████ Block A █████ Block B│ │
+│ │  [42]         ['H','e']    │ │
+│ └───────────────────────────┘ │
+│ ┌───────────────────────────┐ │
+│ │       STACK (GROWS DOWN)   │ │
+│ │  ███ Active frame █████    │ │
+│ │  x:0x1000 ptr → 0x2000     │ │
+│ └───────────────────────────┘ │
+│ LOW MEMORY                    │
+└───────────────────────────────┘┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│                               VPL IDE 2026 - FUTURE CODING                               │
+├───────────────┬──────────────────────────────────────────────────────────────────────────┤
+│               │                                                                          │
+│   NODE        │                    GRAPH EDITOR (VISUAL PROGRAMMING)                    │
+│   PALETTE     │                  ──────────────────────────────────────                 │
+│   ─────────   │                                                                          │
+│  🔹VARIABLES  │        ┌─────────────┐          ┌──────────────┐          ┌────────────┐│
+│    • int      │        │   INPUT     │─────────▶│  PROCESS     │─────────▶│   OUTPUT   ││
+│    • float    │        │   int x     │          │   x = x * 2  │          │  printf()  ││
+│    • char*    │        │   value: 5  │          │              │          │            ││
+│    • bool     │        └─────────────┘          └──────────────┘          └────────────┘│
+│               │               │                             │                           │
+│  🔹MEMORY     │               ▼                             ▼                           │
+│    • malloc() │        ┌─────────────┐          ┌──────────────┐                        │
+│    • calloc() │        │   STACK     │          │     HEAP     │                        │
+│    • free()   │        │  [x @SP-8]  │          │  malloc(16)  │                        │
+│    • realloc()│        │    val=5    │          │    @0x2000   │                        │
+│               │        └─────────────┘          └──────────────┘                        │
+│  🔹POINTERS   │                                                                          │
+│    • &addr    │                                                                          │
+│    • *ptr     │                     DATA FLOW EXECUTION: ███████▓▓▓▓▓▓░░ 75%            │
+│    • ->       │                     CURRENT NODE: [PROCESS] ████████████████            │
+│  🔹CONTROL    │                                                                          │
+│    • if()     │                                                                          │
+│    • for()    │                                                                          │
+│    • while()  │                                                                          │
+│    • switch() │                                                                          │
+│               │                                                                          │
+│  🔹FUNCTIONS  │                                                                          │
+│    • printf() │                                                                          │
+│    • scanf()  │                                                                          │
+│    • custom   │                                                                          │
+├───────────────┼──────────────────────────────────────────────────────────────────────────┤
+│               │                                                                          │
+│   PROPERTIES  │                    3D MEMORY VISUALIZATION (REAL-TIME)                  │
+│   PANEL       │                  ────────────────────────────────────────                │
+│   ─────────   │                                                                          │
+│  📌SELECTED   │          STACK FRAME (CALL STACK - VERTICAL)                           │
+│   NODE:       │          ┌─────────────────────────────────────┐                       │
+│   • malloc()  │          │   FRAME 3: process_data()          │  ▲                     │
+│               │          │   ├─ param: int* arr               │  │                     │
+│  ⚙️SETTINGS:  │          │   ├─ local: int i = 0             │  │ STACK               │
+│   • Size: 16B │          │   └─ return: 0x3040                │  │ GROWS               │
+│   • Type: int*│          ├─────────────────────────────────────┤  │ DOWN               │
+│   • Var: ptr  │          │   FRAME 2: calculate()             │  │                     │
+│   • Addr:     │          │   ├─ temp: double result           │  │                     │
+│     0x2000    │          │   └─ return: 0x3080                │  │                     │
+│               │          ├─────────────────────────────────────┤  │                     │
+│  🔗CONNECTED  │          │   FRAME 1: main() [CURRENT]        │  ▼                     │
+│   TO:         │          │   ├─ int x = 5                     │  ┌───────┐              │
+│   • int* ptr  │          │   ├─ int* ptr → ░░░░░░░░░░░░░░░░  │  │ x = 5 │              │
+│   • (output)  │          │   └─ return: OS                    │  └───┬───┘              │
+│               │          └─────────────────────┬───────────────┘      │                  │
+│  📊STATUS:    │                                │                      ▼                  │
+│   • Connected │                                │              ┌─────────────┐           │
+│   • Valid     │                                │              │   ptr =     │           │
+│   • Ready     │                                │              │   0x2000    │───────────┼──┐
+│               │                                │              └─────────────┘           │  │
+│  🎮ACTIONS:   │                                │                                        │  │
+│   • [Run]     │                                │              HEAP ALLOCATIONS         │  │
+│   • [Step]    │                                │              (DYNAMIC - HORIZONTAL)   │  │
+│   • [Pause]   │                                │              ┌─────────────┐─────────────┼─┐│
+│   • [Debug]   │                                └─────────────▶│  BLOCK A    │  BLOCK B   │ ││
+│               │                                               │  0x2000     │  0x2100    │ ││
+│               │                                               │  [42][0][0] │ ['H','e']  │ ││
+│               │                                               │  size=12B   │  size=5B   │ ││
+│               │                                               │  type=int[3]│ type=char* │◄┘│
+│               │                                               └─────────────┴─────────────┘ │
+│               │                                                                          │
+│               │                VISUAL CUES:                                              │
+│               │                █ ACTIVE NODE (malloc) HIGHLIGHTED                        │
+│               │                → POINTER FLOW (ptr → 0x2000) ANIMATED                   │
+│               │                ░░░ MEMORY WRITE IN PROGRESS                             │
+│               │                ▲▼ STACK GROWTH DIRECTION                                │
+└───────────────┴──────────────────────────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────────────┐
+│                    MEMORY MAP - TOP VIEW                        │
+├─────────────────────────────────────────────────────────────────┤
+│ LOW MEMORY (0x0000)                                             │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │                     .TEXT (CODE)                           │ │
+│ │  ████████████████████████████████████████████████████████  │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │                     .DATA (INITIALIZED)                    │ │
+│ │  ███ global_var █████ const_data ███████ static_var ████   │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │                    .BSS (UNINITIALIZED)                    │ │
+│ │  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │                        HEAP (GROWS ↑)                      │ │
+│ │  ███ Block A (malloc) ██ Block B (calloc) ░░░ free ░░░░░  │ │
+│ │  ↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑  │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │                       STACK (GROWS ↓)                      │ │
+│ │  ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓  │ │
+│ │  █ main() frame ███ func() frame ░░░ unused ░░░░░░░░░░░░  │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│ HIGH MEMORY (0xFFFF...)                                         │
+└─────────────────────────────────────────────────────────────────┘┌─────────────────────────────────────┐
+│       3D MEMORY ISOMETRIC VIEW      │
+├─────────────────────────────────────┤
+│                                     │
+│            ▲ Z (TIME)               │
+│            │                        │
+│            │   Frame 3 (new)        │
+│            │   ┌─────┐              │
+│            │   │     │              │
+│            │   └─────┘              │
+│            │                        │
+│            │   Frame 2              │
+│            │   ┌─────┐              │
+│            │   │     │              │
+│            │   └─────┘              │
+│            │                        │
+│            │   Frame 1 (current)    │
+│            │   ┌─────┐◄─┐           │
+│            │   │  x  │  │           │
+│            │   └──┬──┘  │           │
+│            │      │     │           │
+│            │      ▼     │           │
+│            │   ┌─────┐  │ ptr       │
+│            │   │ ptr ├──┘           │
+│            │   └─────┘              │
+│            │                        │
+│            │      HEAP SPACE        │
+│            │      ┌──────┐ ┌──────┐ │
+│            │      │0x2000│ │0x2100│ │
+│            │      │ [42] │ │['H'] │ │
+│            │      └──────┘ └──────┘ │
+│            │                        │
+│            └────────────────────────┼─▶ Y (HEAP)
+│                                     │
+│            STACK ◄──────────────────┘
+│            (X AXIS)
+│
+└─────────────────────────────────────┘┌─────────────────────────────────────────────────────────────────┐
+│              INSIDE MEMORY - FIRST PERSON VIEW                  │
+├─────────────────────────────────────────────────────────────────┤
+│ You are here: 0x1004 (inside STACK frame)                       │
+│                                                                 │
+│ [LOOKING NORTH]                                                 │
+│       ↑                                                         │
+│       │ 0x1008: [RETURN ADDRESS] ██████████████                │
+│       │ 0x1004: [LOCAL VAR: x=5] ███ YOU ARE HERE ████         │
+│       │ 0x1000: [SAVED RBP]     ████████████████████           │
+│       │                                                         │
+│ [LOOKING EAST] → TO HEAP                                        │
+│       → 0x2000: [HEAP BLOCK A: 42] ░░░░░░░WRITING░░░░░░         │
+│           ↑                                                      │
+│           └─ ptr reference from 0x1004                           │
+│                                                                 │
+│ [LOOKING WEST] ← PREVIOUS STACK FRAME                           │
+│       ← 0x0FFC: [CALLER'S FRAME] █████████████████             │
+│                                                                 │
+│ [LOOKING DOWN] ↓ INTO STACK DEPTH                               │
+│       ↓ DEEPER FUNCTION CALLS                                   │
+│                                                                 │
+│ CONTROLS: W/A/S/D to move, MOUSE to look, E to inspect          │
+└─────────────────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────────┐
+│                    INTERACTIVE CONTROLS                     │
+├─────────────────────────────────────────────────────────────┤
+│ MOUSE:                                                      │
+│   • LEFT CLICK: Select node / variable                      │
+│   • RIGHT CLICK: Node context menu                          │
+│   • DRAG: Move nodes / Connect wires                        │
+│   • SCROLL: Zoom canvas / 3D view                           │
+│                                                             │
+│ KEYBOARD SHORTCUTS:                                         │
+│   • SPACE: Play/Pause execution                             │
+│   • F5: Run full program                                    │
+│   • F10: Step over                                          │
+│   • F11: Step into                                          │
+│   • CTRL+D: Debug mode                                      │
+│   • CTRL+Z/Y: Undo/Redo                                     │
+│   • CTRL+S: Save graph                                      │
+│   • CTRL+E: Export to C code                                │
+│                                                             │
+│ TOUCH GESTURES (for tablets):                               │
+│   • TAP: Select                                             │
+│   • PINCH: Zoom                                             │
+│   • TWO-FINGER DRAG: Pan                                    │
+│   • LONG PRESS: Context menu                                │
+│                                                             │
+│ VR/AR CONTROLS (with motion controllers):                   │
+│   • TRIGGER: Grab node                                      │
+│   • THUMBSTICK: Move in 3D space                            │
+│   • A/B BUTTONS: Open menus                                 │
+│   • GRAB AIR: Create connection                             │
+└─────────────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────────┐
+│                 REAL-TIME METRICS PANEL                     │
+├─────────────────────────────────────────────────────────────┤
+│ PROGRAM STATUS: ██████████░░ 85% executed                  │
+│ CURRENT NODE: [malloc @ line 15]                           │
+│ NEXT NODE: [assignment *ptr = 42]                          │
+│                                                             │
+│ PERFORMANCE:                                               │
+│   • CPU: 12% │ MEMORY: 45MB │ THREADS: 3                   │
+│   • STACK DEPTH: 4 frames │ HEAP ALLOCS: 8 blocks          │
+│   • EXECUTION TIME: 0.045s │ STEP: 24/100                  │
+│                                                             │
+│ MEMORY MAP:                                                │
+│   • STACK: 1.2KB/8KB (15%) ███▓░░░░░░░░░░                 │
+│   • HEAP: 256B/2MB (0.01%) ░░░░░░░░░░░░░░░                 │
+│   • CODE: 4KB │ DATA: 512B │ BSS: 1KB                     │
+│                                                             │
+│ DEBUG INFO:                                                │
+│   • BREAKPOINTS: 2 active                                 │
+│   • WATCH VARIABLES: x, ptr, *ptr                         │
+│   • CALL STACK: main → func1 → func2                      │
+│                                                             │
+│ VISUALIZATION MODE: [3D] [WIREFRAME] [HEATMAP] [FLAT]      │
+│ RENDER QUALITY: [HIGH] │ ANIMATION: [ON] │ GRID: [ON]      │
+└─────────────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────────────────────────────────┐
+│                             VPL IDE 2026 + AI ASSISTANT                            │
+├───────────────┬─────────────────────────────────────────────────────────────────────┤
+│               │                                                                     │
+│   AI CHAT     │                    MAIN GRAPH EDITOR                               │
+│   ASSISTANT   │                  ──────────────────────────                        │
+│   ──────────  │                                                                     │
+│  💬 CHAT:     │        ┌─────────────┐          ┌──────────────┐                   │
+│   [User]:     │        │   INPUT     │─────────▶│  PROCESS     │                   │
+│    "How do I  │        │   int x     │          │   x = x * 2  │                   │
+│     allocate  │        │   value: 5  │          │              │                   │
+│     memory?"  │        └─────────────┘          └──────────────┘                   │
+│               │               │                             │                       │
+│   [AI]:       │               ▼                             ▼                       │
+│    "Use malloc│        ┌─────────────┐          ┌──────────────┐                   │
+│     node from │        │   STACK     │          │     HEAP     │                   │
+│     palette.  │        │  [x @SP-8]  │          │  malloc(16)  │                   │
+│     Connect   │        │    val=5    │          │    @0x2000   │                   │
+│     to int*"  │        └─────────────┘          └──────┬───────┘                   │
+│               │               ▲                         │                           │
+│   ┌─────────┐ │               │                         │                           │
+│   │ 🎤 Voice│ │          AI SUGGESTS CONNECTION         │                           │
+│   │   💬 Text│ │               └─────────────────────────┘                           │
+│   │   🖼️  Viz│ │                                                                     │
+│   └─────────┘ │                     ░░░░░░░░░░░░░░░░░░░░░░ AI HIGHLIGHTS           │
+│               │                     CURRENT SUGGESTION: "Add free() after use"     │
+│  AI ACTIONS:  │                                                                     │
+│   • [Explain] │                                                                     │
+│   • [Fix bug] │                                                                     │
+│   • [Optimize]│                                                                     │
+│   • [Generate]│                                                                     │
+│               │                                                                     │
+│  CONTEXT:     │                                                                     │
+│   • Detected  │                                                                     │
+│     memory    │                                                                     │
+│     leak      │                                                                     │
+│   • Suggests  │                                                                     │
+│     free()    │                                                                     │
+│   • Shows     │                                                                     │
+│     fix diff  │                                                                     │
+└───────────────┴─────────────────────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────────────┐
+│                   AI ASSISTANT ARCHITECTURE                     │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────┐ │
+│  │   MULTI-MODAL   │    │  CODE ANALYSIS  │    │  LEARNING   │ │
+│  │     INPUT       │    │     ENGINE      │    │   MODULE    │ │
+│  ├─────────────────┤    ├─────────────────┤    ├─────────────┤ │
+│  │ • Voice         │    │ • AST Parser    │    │ • User      │ │
+│  │ • Text Chat     │◄──►│ • Pattern       │◄──►│   Patterns  │ │
+│  │ • Gesture       │    │   Recognition   │    │ • Common    │ │
+│  │ • Gaze Tracking │    │ • Bug Detection │    │   Mistakes  │ │
+│  │ • Brain-Computer│    │ • Optimization  │    │ • Skill     │ │
+│  │   Interface     │    │   Suggestions   │    │   Level     │ │
+│  └─────────────────┘    └─────────────────┘    └─────────────┘ │
+│           │                           │               │         │
+│           ▼                           ▼               ▼         │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │                AI CORE (NEURAL NETWORK)                  │ │
+│  │  ┌─────────────────────────────────────────────────────┐ │ │
+│  │  │   Multi-Task Transformer Model                      │ │ │
+│  │  │   • Code Generation                                 │ │ │
+│  │  │   • Bug Prediction                                  │ │ │
+│  │  │   • Optimization                                    │ │ │
+│  │  │   • Explanation                                     │ │ │
+│  │  │   • Teaching                                        │ │ │
+│  │  └─────────────────────────────────────────────────────┘ │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│           │                           │               │         │
+│           ▼                           ▼               ▼         │
+│  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────┐ │
+│  │  MULTI-MODAL    │    │   CODE GEN      │    │  ADAPTIVE   │ │
+│  │    OUTPUT       │    │   & FIXES       │    │  TEACHING   │ │
+│  ├─────────────────┤    ├─────────────────┤    ├─────────────┤ │
+│  │ • Holographic  │    │ • Auto-complete │    │ • Personal- │ │
+│  │   Visualization│    │ • Bug fixes     │    │   ized      │ │
+│  │ • AR Overlays  │    │ • Optimizations │    │   Lessons   │ │
+│  │ • Voice        │    │ • Refactoring   │    │ • Difficulty│ │
+│  │   Response     │    │ • Tests gen     │    │   Adjust    │ │
+│  │ • Text         │    │ • Documentation │    │ • Progress  │ │
+│  │   Explanation  │    │   Generation    │    │   Tracking  │ │
+│  └─────────────────┘    └─────────────────┘    └─────────────┘ │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────────────┐
+│              REAL-TIME AI INTERACTIONS                          │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  SCENARIO 1: AI DETECTS BUG                                     │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ [USER CODE]:                                              │ │
+│  │   int* ptr = malloc(4);                                   │ │
+│  │   *ptr = 42;                                              │ │
+│  │   // ... no free()                                        │ │
+│  │                                                           │ │
+│  │ [AI DETECTION]: ███ MEMORY LEAK DETECTED ███             │ │
+│  │   • Potential leak: 4 bytes at 0x2000                     │ │
+│  │   • Suggestion: Add free(ptr) before return              │ │
+│  │   [AUTO-FIX] [EXPLAIN] [IGNORE]                          │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  SCENARIO 2: AI SUGGESTS OPTIMIZATION                          │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ [USER CODE]:                                              │ │
+│  │   for(i=0; i<1000; i++) {                                 │ │
+│  │     arr[i] = i * 2;                                       │ │
+│  │   }                                                       │ │
+│  │                                                           │ │
+│  │ [AI SUGGESTION]: 🚀 OPTIMIZATION AVAILABLE 🚀            │ │
+│  │   • Use SIMD instructions for 4x speedup                  │ │
+│  │   • Parallelize loop with OpenMP                          │ │
+│  │   • Cache-friendly access pattern                         │ │
+│  │   [APPLY] [SHOW DIFF] [LEARN MORE]                       │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  SCENARIO 3: AI EXPLAINS CONCEPT                               │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ [USER QUESTION]:                                           │ │
+│  │   "Why use pointers instead of references?"               │ │
+│  │                                                           │ │
+│  │ [AI EXPLANATION]:                                         │ │
+│  │   ┌─────────────────────────────────────────────────────┐ │ │
+│  │   │ 3D VISUALIZATION:                                   │ │ │
+│  │   │   Value @0x1000: [5]  ←──┐                          │ │ │
+│  │   │                         │                          │ │ │
+│  │   │   Pointer @0x2000: [0x1000]──┘                       │ │ │
+│  │   │                                                     │ │ │
+│  │   │   Reference: alias to 0x1000                       │ │ │
+│  │   └─────────────────────────────────────────────────────┘ │ │
+│  │   • Pointers: can be reassigned, nullable, arithmetic    │ │
+│  │   • References: must be initialized, cannot be null      │ │
+│  │   • Use pointers for: dynamic memory, optional args      │ │
+│  │   • Use references for: aliases, function parameters     │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────────────┐
+│                AI PERSONALIZATION SETTINGS                      │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  PERSONALITY MODES:                                            │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ [ ] PROFESSOR 🤓          [ ] CODER BUDDY 👨💻          │ │
+│  │     • Formal explanations     • Casual, friendly           │ │
+│  │     • Detailed proofs         • Focus on practice          │ │
+│  │     • Academic rigor          • Real-world examples        │ │
+│  │                                                             │ │
+│  │ [ ] DEBUGGER 🐛           [ ] OPTIMIZER 🚀               │ │
+│  │     • Focus on bugs           • Focus on performance       │ │
+│  │     • Security first          • Speed above all            │ │
+│  │     • Memory safety           • Aggressive optimizations   │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  ASSISTANCE LEVEL:                                             │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │  MINIMAL ━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓ MAXIMAL           │ │
+│  │              ┃░░░░░░░░░░░░░░░░░░░░░░░┃                   │ │
+│  │  • Only critical errors  • Suggest everything            │ │
+│  │  • No optimizations      • Auto-fix minor issues         │ │
+│  │  • Hands-off approach    • Proactive suggestions         │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  LEARNING STYLE ADAPTATION:                                    │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ [VISUAL] 🎨    [TEXTUAL] 📝    [HANDS-ON] 🛠️            │ │
+│  │  • 3D diagrams    • Detailed docs   • Interactive ex.     │ │
+│  │  • Animations     • Code comments   • Step-by-step        │ │
+│  │  • Color coding   • Explanations     • Let me try first   │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  DOMAIN EXPERTISE:                                             │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ [x] SYSTEMS PROGRAMMING    [ ] GAME DEV                   │ │
+│  │ [x] MEMORY MANAGEMENT      [ ] EMBEDDED                  │ │
+│  │ [ ] WEB DEVELOPMENT        [ ] AI/ML                     │ │
+│  │ [ ] DATABASES              [ ] QUANTUM COMPUTING         │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  PRIVACY SETTINGS:                                             │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ [x] LEARN FROM MY CODE    [ ] SHARE ANONYMIZED DATA      │ │
+│  │ [x] REMEMBER MY STYLE     [ ] CLOUD PROCESSING           │ │
+│  │ [ ] LOCAL AI ONLY         [ ] COMMUNITY LEARNING         │ │
+│  └───────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────────────┐
+│                  AI-POWERED VISUALIZATIONS                      │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  HOLOGRAPHIC CODE EXPLANATION:                                 │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │   [ACTUAL CODE]           [3D VISUALIZATION]             │ │
+│  │   int* ptr = malloc(16);   ┌──────────────┐              │ │
+│  │                            │  REQUEST 16B │              │ │
+│  │   *ptr = 42;               │      TO      │              │ │
+│  │                            │    HEAP      │              │ │
+│  │                            └──────┬───────┘              │ │
+│  │                                   ▼                      │ │
+│  │                            ┌──────────────┐              │ │
+│  │                            │ ALLOCATE AT  │              │ │
+│  │                            │   0x2000     │              │ │
+│  │                            └──────┬───────┘              │ │
+│  │                                   ▼                      │ │
+│  │                            ┌──────────────┐              │ │
+│  │                            │ RETURN 0x2000│              │ │
+│  │                            └──────────────┘              │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  PREDICTIVE EXECUTION VISUALIZATION:                           │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ CURRENT STATE             PREDICTED NEXT STATES           │ │
+│  │ ┌──────────────┐         ┌──────────┐ ┌──────────┐      │ │
+│  │ │ ptr = 0x2000 │───┬────▶│*ptr = 42 │ │ ptr++    │      │ │
+│  │ └──────────────┘   │     └──────────┘ └──────────┘      │ │
+│  │                    │     Probability: 80%     15%       │ │
+│  │                    └────▶┌──────────┐                  │ │
+│  │                          │ free(ptr)│                  │ │
+│  │                          └──────────┘                  │ │
+│  │                          Probability: 5%               │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  MEMORY ACCESS PATTERN HEATMAP:                                │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │         ARRAY ACCESS PATTERN (HEATMAP)                    │ │
+│  │   ┌───┬───┬───┬───┬───┬───┬───┬───┐                      │ │
+│  │   │███│   │   │   │███│   │   │   │  Hot (frequent)      │ │
+│  │   ├───┼───┼───┼───┼───┼───┼───┼───┤  Warm (sometimes)    │ │
+│  │   │   │▓▓▓│   │   │   │▓▓▓│   │   │  Cold (rare)         │ │
+│  │   ├───┼───┼───┼───┼───┼───┼───┼───┤                      │ │
+│  │   │   │   │░░░│   │   │   │░░░│   │                      │ │
+│  │   └───┴───┴───┴───┴───┴───┴───┴───┘                      │ │
+│  │                                                           │ │
+│  │  AI SUGGESTS: "Convert to cache-friendly row-major order"│ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  KNOWLEDGE GRAPH VISUALIZATION:                                │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │          CONCEPT: POINTERS                               │ │
+│  │           ┌─────────────┐                               │ │
+│  │           │   POINTER   │────┐                          │ │
+│  │           │ 0x2000 → 42 │    │                          │ │
+│  │           └─────────────┘    │                          │ │
+│  │                 │            │                          │ │
+│  │           RELATED:           ▼                          │ │
+│  │    ┌───────┴───────┐  ┌─────────────┐                  │ │
+│  │    ▼               ▼  │ DEREFERENCE │                  │ │
+│  │ ┌─────┐       ┌─────┐│     *ptr     │                  │ │
+│  │ │HEAP │       │STACK│└─────────────┘                  │ │
+│  │ │0x200│       │0x100│          ▲                      │ │
+│  │ └─────┘       └─────┘          │                      │ │
+│  │    │              │       ┌─────┴─────┐                │ │
+│  │    ▼              ▼       ▼           ▼                │ │
+│  │ ┌─────┐      ┌─────┐┌─────────┐ ┌─────────┐          │ │
+│  │ │malloc│      │auto ││ADDRESSOF│ │ARITHMETIC│          │ │
+│  │ └─────┘      └─────┘│    &    │ │  ptr++   │          │ │
+│  │                     └─────────┘ └─────────┘          │ │
+│  └───────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────┘┌─────────────────────────────────────────────────────────────────┐
+│                     AI ASSISTANCE MODES                         │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  MODE 1: BEGINNER TUTOR 🤓                                     │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ • Step-by-step guidance                                  │ │
+│  │ • Visual hints and arrows                                │ │
+│  │ • Simple explanations                                    │ │
+│  │ • Prevents complex errors                                │ │
+│  │ • Adaptive difficulty                                    │ │
+│  │                                                           │ │
+│  │ "Let me show you how malloc works..."                    │ │
+│  │   ┌──────────┐     ┌──────────┐                          │ │
+│  │   │  SIZE:   │────▶│ RETURNS: │                          │ │
+│  │   │   16     │     │  0x2000  │                          │ │
+│  │   └──────────┘     └──────────┘                          │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  MODE 2: PAIR PROGRAMMER 👨💻👩💻                          │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ • Real-time code suggestions                             │ │
+│  │ • Alternative solutions                                  │ │
+│  │ • Best practices                                         │ │
+│  │ • Performance tips                                       │ │
+│  │ • Code review                                            │ │
+│  │                                                           │ │
+│  │ "Consider using smart pointers for automatic cleanup."   │ │
+│  │   ┌──────────────────┐                                   │ │
+│  │   │ unique_ptr<int>  │  ← AI SUGGESTS                   │ │
+│  │   │   auto-manages   │                                   │ │
+│  │   │   memory         │                                   │ │
+│  │   └──────────────────┘                                   │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  MODE 3: DEBUGGING ASSISTANT 🐛➡️✅                          │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ • Automatic bug detection                                │ │
+│  │ • Root cause analysis                                   │ │
+│  │ • Fix suggestions                                       │ │
+│  │ • Test case generation                                  │ │
+│  │ • Memory leak detection                                 │ │
+│  │                                                           │ │
+│  │ "Segmentation fault at line 42: dereferencing null ptr" │ │
+│  │   BEFORE: int* p = NULL; *p = 5; ❌                    │ │
+│  │   AFTER:  int* p = malloc(4); *p = 5; ✅               │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  MODE 4: OPTIMIZATION EXPERT 🚀                               │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ • Performance analysis                                   │ │
+│  │ • Algorithm optimization                                 │ │
+│  │ • Memory usage reduction                                │ │
+│  │ • Parallelization suggestions                            │ │
+│  │ • Cache optimization                                    │ │
+│  │                                                           │ │
+│  │ "This loop can be vectorized for 8x speedup:"            │ │
+│  │   ┌─────────────────────────────────────────────────┐   │ │
+│  │   │ SIMD: _mm256_load_ps()                         │   │ │
+│  │   │      _mm256_mul_ps()                           │   │ │
+│  │   │      _mm256_store_ps()                         │   │ │
+│  │   └─────────────────────────────────────────────────┘   │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  MODE 5: CODE GENERATOR 🤖                                    │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ • Generate code from description                         │ │
+│  │ • Convert between languages                              │ │
+│  │ • Implement algorithms                                   │ │
+│  │ • Create tests                                           │ │
+│  │ • Write documentation                                    │ │
+│  │                                                           │ │
+│  │ "Create a linked list implementation in C++"             │ │
+│  │   ┌─────────────────────────────────────────────────┐   │ │
+│  │   │ template<typename T>                           │   │ │
+│  │   │ class LinkedList {                             │   │ │
+│  │   │   Node<T>* head;                              │   │ │
+│  │   │   void insert(T value);                       │   │ │
+│  │   │   void remove(T value);                       │   │ │
+│  │   │ };                                            │   │ │
+│  │   └─────────────────────────────────────────────────┘   │ │
+│  └───────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────┘```ascii
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                 СЛАЙД: ГРАФИК ДОХОДА И РОСТ ПОЛЬЗОВАТЕЛЕЙ                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                        ГРАФИК ДОХОДА ПО ГОДАМ (M ₽)                          │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ Год 1: ███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│        12M ₽ │ -48M ₽ убыток (стартовые инвестиции)                        │
+│                                                                              │
+│ Год 2: ██████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│        45M ₽ │ -3M ₽ убыток (близко к безубыточности)                      │
+│                                                                              │
+│ Год 3: ████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│        85M ₽ │ +22M ₽ прибыль (первый прибыльный год)                     │
+│                                                                              │
+│ Год 4+:████████████████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│        180M ₽ │ +100M ₽ прибыль (масштабирование)                          │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      РОСТ ПОЛЬЗОВАТЕЛЕЙ ПО ГОДАМ                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ Год 1: ███▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│        1,000 пользователей │ 5 университетов │ 2 корп. клиента              │
+│                                                                              │
+│ Год 2: ████████▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│        5,000 пользователей │ 20 университетов │ 10 корп. клиентов           │
+│                                                                              │
+│ Год 3: ███████████████▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│        20,000 пользователей │ 50 университетов │ 30 корп. клиентов          │
+│                                                                              │
+│ Год 4+:██████████████████████████▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│        50,000+ пользователей │ 100+ университетов │ 100+ корп. клиентов     │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║               ДЕТАЛЬНОЕ СРАВНЕНИЕ С КОНКУРЕНТАМИ                             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│              ТАБЛИЦА КОНКУРЕНТНЫХ ПРЕИМУЩЕСТВ VPL IDE                        │
+├──────────────────┬─────────────┬────────────┬─────────────┬─────────────────┤
+│   ФУНКЦИОНАЛ     │ VS 2022     │ CLion      │ VS Code     │  VPL IDE 2026   │
+├──────────────────┼─────────────┼────────────┼─────────────┼─────────────────┤
+│ 3D виз. памяти   │     ❌      │     ❌      │     ❌      │      ✅★★★     │
+│ AI-ассистент     │     ❌      │     ❌      │   (плагин)  │      ✅★★★     │
+│ Drag&Drop узлы   │     ❌      │     ❌      │     ❌      │      ✅★★★     │
+│ Русский интерф.  │  (частично) │     ❌      │  (плагин)   │      ✅★★★     │
+│ Образов. контент │     ❌      │     ❌      │     ❌      │      ✅★★★     │
+│ Стоимость лиценз.│  $$$$       │  $$$$      │   Бесплатно │      $$         │
+│                   │ (500к/год)  │(400к/год)  │             │   (150к/год)    │
+│ Российский софт  │     ❌      │     ❌      │     ❌      │      ✅        │
+│ Поддержка школ   │     ❌      │     ❌      │     ❌      │      ✅        │
+│ AR/VR режим      │     ❌      │     ❌      │     ❌      │      ✅        │
+└──────────────────┴─────────────┴────────────┴─────────────┴─────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║               ПОРТРЕТЫ ЦЕЛЕВЫХ ПОЛЬЗОВАТЕЛЕЙ (PERSONAS)                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 👩‍🎓  АННА, 19 лет - СТУДЕНТКА ТЕХНИЧЕСКОГО ВУЗА                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Проблема: "Не понимаю указатели и память в C++"                             │
+│ Потребность: Визуализация, пошаговое объяснение                             │
+│ Бюджет: 500-1,000 ₽/год (студенческая лицензия)                             │
+│ Ценность VPL: 3D память, AI-объяснения, интерактивные уроки                  │
+│ Доля рынка: 45% всех пользователей                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 👨‍🏫  ДМИТРИЙ, 42 года - ПРЕПОДАВАТЕЛЬ ИНФОРМАТИКИ                           │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Проблема: "Сложно объяснять низкоуровневые концепции"                       │
+│ Потребность: Инструмент для демонстрации на уроках                          │
+│ Бюджет: 10,000-50,000 ₽/год (институтская лицензия)                         │
+│ Ценность VPL: Готовые уроки, демо-режим, проверка заданий                    │
+│ Доля рынка: 15% всех пользователей                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 👨‍💻  АЛЕКСЕЙ, 28 лет - НАЧИНАЮЩИЙ С++ РАЗРАБОТЧИК                           │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Проблема: "Хочу углубить знания по памяти и оптимизации"                    │
+│ Потребность: Инструмент для самоподготовки и отладки                        │
+│ Бюджет: 1,500-3,000 ₽/мес (Pro-версия)                                      │
+│ Ценность VPL: AI-помощник, оптимизатор кода, визуальная отладка             │
+│ Доля рынка: 25% всех пользователей                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🏢  "ТЕХНОКОРП" - КРУПНАЯ IT-КОМПАНИЯ                                        │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Проблема: "Нужно обучать новых разработчиков безопасной работе с памятью"   │
+│ Потребность: Корпоративная система обучения и оценки                        │
+│ Бюджет: 500,000-2,000,000 ₽/год (Enterprise лицензия)                       │
+│ Ценность VPL: Анализ кода на утечки, система тестирования, отчетность       │
+│ Доля рынка: 15% выручки, 80% прибыли                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  МОДЕЛИ МОНЕТИЗАЦИИ ПО СЕГМЕНТАМ                             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                     СЕГМЕНТ: ОБРАЗОВАТЕЛЬНЫЙ                                 │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ • Студенческая лицензия: 1,000 ₽/год                                        │
+│   - Базовые функции, 2D визуализация                                        │
+│   - Ограниченный AI-помощник                                                │
+│                                                                              │
+│ • Университетская лицензия: 50,000 ₽/год                                    │
+│   - Полный доступ для всех студентов                                        │
+│   - Интеграция с LMS (Moodle, etc.)                                         │
+│   - Статистика успеваемости                                                 │
+│                                                                              │
+│ • Школьная лицензия: 20,000 ₽/год (на школу)                               │
+│   - Упрощенный интерфейс                                                    │
+│   - Готовые учебные планы                                                   │
+│   - Контроль учителя                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                     СЕГМЕНТ: ЧАСТНЫЕ ПОЛЬЗОВАТЕЛИ                           │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ • Free-версия: Бесплатно                                                   │
+│   - Ограничение: 100 строк кода, без 3D                                     │
+│   - Базовый AI (3 запроса в день)                                           │
+│                                                                              │
+│ • Pro-версия: 1,500 ₽/мес или 15,000 ₽/год                                 │
+│   - Полный функционал                                                       │
+│   - Неограниченный AI-помощник                                              │
+│   - Расширенные уроки и задачи                                              │
+│                                                                              │
+│ • Expert-версия: 3,000 ₽/мес или 30,000 ₽/год                              │
+│   - Ранний доступ к новым функциям                                          │
+│   - Приоритетная поддержка                                                  │
+│   - Кастомизация интерфейса                                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                     СЕГМЕНТ: КОРПОРАТИВНЫЙ                                   │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ • Team-лицензия: 10,000 ₽/пользователь/год                                 │
+│   - Управление командой                                                     │
+│   - Аналитика кода команды                                                  │
+│   - Интеграция с корпоративными системами                                   │
+│                                                                              │
+│ • Enterprise-лицензия: от 500,000 ₽/год                                     │
+│   - Кастомизация под нужды компании                                         │
+│   - On-premise установка                                                    │
+│   - Поддержка 24/7, SLA                                                     │
+│   - Аудит безопасности кода                                                 │
+│                                                                              │
+│ • Госзаказ/ВУЗы: от 1,000,000 ₽/проект                                      │
+│   - Адаптация под госстандарты                                              │
+│   - Интеграция с госсистемами                                               │
+│   - Подготовка методических материалов                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    РАСЧЕТ ПРИБЫЛЬНОСТИ ПО СЕГМЕНТАМ                           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                 ГОД 3 (ПЕРВЫЙ ПРИБЫЛЬНЫЙ ГОД)                                │
+├──────────────────────────────┬──────────────┬──────────────┬────────────────┤
+│         СЕГМЕНТ              │  ПОЛЬЗОВАТ. │  ВЫРУЧКА     │  МАРЖА         │
+├──────────────────────────────┼──────────────┼──────────────┼────────────────┤
+│ Образовательный (вузы)       │     50       │  2.5M ₽      │   70%          │
+│ Образовательный (школы)      │     100      │  2.0M ₽      │   65%          │
+│ Частные (Pro/Expert)         │   10,000     │ 20.0M ₽      │   85%          │
+│ Корпоративный (Team)         │    1,000     │ 10.0M ₽      │   80%          │
+│ Корпоративный (Enterprise)   │     20       │ 10.0M ₽      │   75%          │
+│ Госзаказы                    │      5       │  5.0M ₽      │   60%          │
+│                              ├──────────────┼──────────────┼────────────────┤
+│         ИТОГО                │  ~11,175     │ 49.5M ₽      │   78%          │
+└──────────────────────────────┴──────────────┴──────────────┴────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│           РАСЧЕТ СЕБЕСТОИМОСТИ И ПРИБЫЛИ (ГОД 3)                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ВЫРУЧКА:                   49.5M ₽                                          │
+│                                                                              │
+│ РАСХОДЫ:                                                                     │
+│ • Зарплаты команды поддержки (10 чел)    12.0M ₽                            │
+│ • Серверы и инфраструктура               3.0M ₽                             │
+│ • Маркетинг и продажи                    5.0M ₽                             │
+│ • Налоги (УСН 6%)                        3.0M ₽                             │
+│ • Прочие расходы                         2.0M ₽                             │
+│                                                                              │
+│ ИТОГО РАСХОДОВ:                          25.0M ₽                            │
+│                                                                              │
+│ ПРИБЫЛЬ ДО НАЛОГОВ:                      24.5M ₽                            │
+│ ЧИСТАЯ ПРИБЫЛЬ:                          ~22.0M ₽                           │
+│                                                                              │
+│ РЕНТАБЕЛЬНОСТЬ:                           44.4%                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                 КЛЮЧЕВЫЕ МЕТРИКИ ДЛЯ ИНВЕСТОРА                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      LTV (Lifetime Value)                                    │
+├──────────────────────────────┬───────────────────────────────────────────────┤
+│ Студент                     │ 5,000 ₽ (5 лет × 1,000 ₽/год)                │
+│ Преподаватель               │ 250,000 ₽ (5 лет × 50,000 ₽/год)             │
+│ Pro-пользователь            │ 75,000 ₽ (5 лет × 15,000 ₽/год)              │
+│ Enterprise-клиент           │ 2,500,000 ₽ (5 лет × 500,000 ₽/год)          │
+└──────────────────────────────┴───────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      CAC (Customer Acquisition Cost)                         │
+├──────────────────────────────┬───────────────────────────────────────────────┤
+│ Образовательные клиенты      │ 10,000 ₽ (через гранты и партнерства)        │
+│ Частные пользователи         │ 3,000 ₽ (digital маркетинг)                  │
+│ Корпоративные клиенты        │ 50,000 ₽ (прямые продажи)                    │
+└──────────────────────────────┴───────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    LTV/CAC СООТНОШЕНИЕ                                       │
+├──────────────────────────────┬───────────────────────────────────────────────┤
+│ Студенты                    │ 5,000 / 10,000 = 0.5 (убыточно, но стратегически)│
+│ Преподаватели               │ 250,000 / 10,000 = 25 (очень выгодно)          │
+│ Pro-пользователи            │ 75,000 / 3,000 = 25 (очень выгодно)            │
+│ Enterprise                  │ 2,500,000 / 50,000 = 50 (идеально)             │
+└──────────────────────────────┴───────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                 ВЫВОДЫ ДЛЯ ИНВЕСТОРА: ПОЧЕМУ ЭТО РАБОТАЕТ                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+1. 🔥 **УНИКАЛЬНОЕ ПРЕДЛОЖЕНИЕ**: Нет аналогов с 3D визуализацией памяти + AI
+2. 🎯 **ЧЕТКАЯ ЦЕЛЕВАЯ АУДИТОРИЯ**: 45% студентов + 25% разработчиков = 70% рынка
+3. 💰 **ВЫСОКАЯ МАРЖИНАЛЬНОСТЬ**: 78% благодаря цифровому продукту
+4. 📈 **СКАЛИРУЕМОСТЬ**: Модель SaaS позволяет расти без линейного роста издержек
+5. 🇷🇺 **ПОДДЕРЖКА ГОСУДАРСТВА**: Гранты, импортозамещение, образовательные программы
+6. 🛡️ **НИЗКИЕ РИСКИ**: Поэтапное финансирование, Agile разработка, MVP за 6 мес
+
+════════════════════════════════════════════════════════════════════════════════
+          ИНВЕСТИЦИЯ: 60M ₽ → ВОЗВРАТ: 250M ₽ через 3 года (ROI 417%)
+          СРОК ОКУПАЕМОСТИ: 2-3 года | ВНУТРЕННЯЯ ДОХОДНОСТЬ: 68%
+════════════════════════════════════════════════════════════════════════════════
+```
+
+🎯 КРАТКИЙ ПИТЧ ДЛЯ ИНВЕСТОРА:
+
+"Мы создаем единственную в мире IDE с 3D-визуализацией памяти и AI-ассистентом специально для обучения C/C++.
+
+Рынок: 50,000+ студентов и разработчиков в России, готовых платить за качественное обучение.
+
+Финансы: Инвестируйте 60 млн ₽, получите 250 млн ₽ через 3 года (ROI 417%).
+
+Команда: 8-10 senior разработчиков с опытом в графике, AI и системном программировании.
+
+Риски минимизированы: Поэтапное финансирование, MVP за 6 месяцев, господдержка."
+
+Контакты: vpl@ide2026.ru | +7 (XXX) XXX-XX-XX
